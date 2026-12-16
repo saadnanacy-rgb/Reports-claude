@@ -12,7 +12,7 @@
   var diffDays = E.diffDays;
 
   var VERSION = '1.0.0-ios';
-  var IDB_NAME = 'DrSalamPharmacyDB';
+  var IDB_NAME = 'DrSalamPharmacyDB_v2';
   var IDB_STORE = 'files';
   var IDB_KEY = 'custom_pharmacy_db';
   var SQL_CDN = 'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/';
