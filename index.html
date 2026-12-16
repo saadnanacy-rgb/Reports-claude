@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="صيدلية د/ سلام">
+<meta name="theme-color" content="#0f6cbd">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<title>صيدلية د/ محمد سلام — التحليل والتقارير</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="fluent-light">
+<div id="pwa-loader">
+  <div class="ldr-logo">℞</div>
+  <div class="ldr-title">صيدلية د/ محمد سلام</div>
+  <div class="ldr-msg">جارٍ تحميل النظام…</div>
+  <div class="ldr-bar"><i></i></div>
+  <div id="ldr-err" style="display:none;color:#c42b1c;max-width:340px;font-size:.9em;line-height:1.6"></div>
+  <button id="ldr-retry" class="btn pri" style="display:none" onclick="location.reload()">🔄 إعادة المحاولة</button>
+</div>
+<script>
+(function () {
+  function showLdrErr(msg) {
+    var e = document.getElementById('ldr-err');
+    var r = document.getElementById('ldr-retry');
+    var m = document.querySelector('#pwa-loader .ldr-msg');
+    if (m) m.textContent = 'تعذر تشغيل التطبيق';
+    if (e) { e.style.display = 'block'; e.textContent = msg; }
+    if (r) r.style.display = 'inline-flex';
+  }
+  window.__showLdrErr = showLdrErr;
+  window.addEventListener('error', function (ev) {
+    var msg = ev.message || (ev.target && ev.target.src ? 'فشل تحميل الملف: ' + ev.target.src : 'خطأ غير متوقع');
+    showLdrErr(msg);
+  }, true);
+  window.addEventListener('unhandledrejection', function (ev) {
+    var reason = ev.reason;
+    showLdrErr(reason && reason.message ? reason.message : String(reason));
+  });
+})();
+</script>
+<div id="app">
+  <div id="top">
+    <button class="btn" id="menuBtn" title="القائمة">☰</button>
+    <div class="brand"><div class="logo">℞</div><div><b>صيدلية د/ محمد سلام</b><small id="asof">نظام التحليل والتقارير الذكي</small></div></div>
+    <div id="gsearch"><span>🔎</span><input id="gq" placeholder="ابحث عن صنف بالاسم أو الباركود…" autocomplete="off"></div>
+    <div class="tools">
+      <div id="swatches" style="display:flex;gap:6px"></div>
+      <select id="fontsel" class="sel" title="الخط"></select>
+      <button class="btn sm" id="fsm" title="تصغير الخط">أ-</button><button class="btn sm" id="fbg" title="تكبير الخط">أ+</button>
+      <button class="btn" id="quit" title="حول التطبيق">ℹ️ حول</button>
+    </div>
+  </div>
+  <div id="body">
+    <div id="sideBackdrop"></div>
+    <div id="side"></div>
+    <div id="main"></div>
+  </div>
+  <div id="wins"></div>
+  <div id="task"><span class="hint">النوافذ المفتوحة تظهر هنا</span></div>
+</div>
+<script src="engine.js"></script>
+<script src="reports.js"></script>
+<script src="api-bridge.js"></script>
+<script src="charts.js"></script>
+<script src="app.js"></script>
+<script src="modules.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
